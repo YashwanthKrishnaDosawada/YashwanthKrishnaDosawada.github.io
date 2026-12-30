@@ -1,227 +1,100 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Mobile Menu Toggle
-    const hamburger = document.querySelector('.hamburger');
-    const navList = document.querySelector('.nav-list');
-    const navLinks = document.querySelectorAll('.nav-link');
+const menu = document.querySelector('.menu');
+const nav = menu.closest('nav');
+const compact = matchMedia('(max-width: 62rem)');
+const header = document.querySelector('.header');
+const sections = [...document.querySelectorAll('main section')];
+const links = document.querySelectorAll('.nav-link');
 
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navList.classList.toggle('active');
-    });
+function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+}
 
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navList.classList.remove('active');
-        });
-    });
+function resizeMenu() {
+    menu.hidden = !compact.matches;
+    setMenu(false);
+}
 
-    // Smooth Scrolling & Active Link
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-
-            const targetElement = document.querySelector(targetId);
-            const mainContainer = document.querySelector('main');
-
-            if (targetElement && mainContainer) {
-                // Calculate position relative to the main container
-                const elementPosition = targetElement.offsetTop;
-
-                mainContainer.scrollTo({
-                    top: elementPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // Intersection Observer for Floating Sections
-    const observerOptions = {
-        threshold: 0.3, // Trigger when 30% visible
-        root: document.querySelector('main') // Observe within main scroll container
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                // Trigger staggered animations for children
-                const children = entry.target.querySelectorAll('.fade-in-up, .tilt-card, .accordion-item, .gallery-container, .contact-container');
-                children.forEach((child, index) => {
-                    child.style.animationDelay = `${index * 0.1}s`;
-                    child.classList.add('animate-in');
-                });
-            } else {
-                entry.target.classList.remove('visible'); // Fade out when leaving
-                // Reset animations
-                const children = entry.target.querySelectorAll('.animate-in');
-                children.forEach(child => {
-                    child.classList.remove('animate-in');
-                    child.style.animationDelay = '0s';
-                });
-            }
-        });
-    }, observerOptions);
-
-    // Observe all sections including hero
-    document.querySelectorAll('.section, .hero').forEach(el => {
-        observer.observe(el);
-    });
-
-    // Remove old fade-in-up logic as it's now handled by section visibility
-    // document.querySelectorAll('.fade-in-up').forEach(el => { ... });
-
-    // 3D Tilt Effect for Cards
-    const tiltCards = document.querySelectorAll('.tilt-card');
-
-    tiltCards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            const rotateX = ((y - centerY) / centerY) * -10; // Max rotation deg
-            const rotateY = ((x - centerX) / centerX) * 10;
-
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
-        });
-    });
-
-    // Dynamic Circuit Sparks
-    const circuitBg = document.querySelector('.circuit-bg');
-
-    function createSpark() {
-        const spark = document.createElement('div');
-        spark.classList.add('spark');
-
-        // Random position
-        const x = Math.random() * 100;
-        const y = Math.random() * 100;
-
-        spark.style.left = `${x}%`;
-        spark.style.top = `${y}%`;
-
-        // Random animation duration
-        const duration = 2 + Math.random() * 3;
-        spark.style.animationDuration = `${duration}s`;
-
-        circuitBg.appendChild(spark);
-
-        // Remove after animation
-        setTimeout(() => {
-            spark.remove();
-        }, duration * 1000);
+resizeMenu();
+compact.addEventListener('change', resizeMenu);
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) {
+        setMenu(false);
+        menu.focus();
     }
-
-    // Create sparks periodically
-    setInterval(createSpark, 500);
-
-    // Gallery Scroll with Centered Carousel Effect
-    const galleryScroll = document.querySelector('.gallery-scroll');
-    const leftArrow = document.querySelector('.gallery-arrow.left');
-    const rightArrow = document.querySelector('.gallery-arrow.right');
-
-    if (galleryScroll && leftArrow && rightArrow) {
-        const galleryItems = document.querySelectorAll('.gallery-item');
-        let currentIndex = 0;
-
-        // Function to update centered item
-        function updateCenteredItem() {
-            const scrollLeft = galleryScroll.scrollLeft;
-            const containerCenter = scrollLeft + galleryScroll.clientWidth / 2;
-
-            galleryItems.forEach((item, index) => {
-                const itemCenter = item.offsetLeft + item.clientWidth / 2;
-                const distance = Math.abs(containerCenter - itemCenter);
-
-                if (distance < item.clientWidth / 2) {
-                    item.classList.add('center');
-                    currentIndex = index;
-                } else {
-                    item.classList.remove('center');
-                }
-            });
-        }
-
-        // Function to scroll to specific item
-        function scrollToItem(index) {
-            if (index >= 0 && index < galleryItems.length) {
-                const item = galleryItems[index];
-                const scrollPosition = item.offsetLeft - (galleryScroll.clientWidth / 2) + (item.clientWidth / 2);
-
-                galleryScroll.scrollTo({
-                    left: scrollPosition,
-                    behavior: 'smooth'
-                });
-            }
-        }
-
-        leftArrow.addEventListener('click', () => {
-            const newIndex = Math.max(0, currentIndex - 1);
-            scrollToItem(newIndex);
-        });
-
-        rightArrow.addEventListener('click', () => {
-            const newIndex = Math.min(galleryItems.length - 1, currentIndex + 1);
-            scrollToItem(newIndex);
-        });
-
-        // Update on scroll
-        galleryScroll.addEventListener('scroll', updateCenteredItem);
-
-        // Initialize
-        updateCenteredItem();
-    }
-
-    // Accordion Logic - Only one open at a time per level
-    const accordionHeaders = document.querySelectorAll('.accordion-header');
-
-    accordionHeaders.forEach(header => {
-        header.addEventListener('click', function (e) {
-            // Prevent event bubbling to parent accordions
-            e.stopPropagation();
-
-            const accordionItem = this.parentElement;
-            const isCurrentlyActive = accordionItem.classList.contains('active');
-
-            // Find the parent accordion container (to close siblings at the same level)
-            const parentAccordion = accordionItem.parentElement;
-            const siblings = parentAccordion.querySelectorAll(':scope > .accordion-item');
-
-            // Close all siblings at the same level
-            siblings.forEach(sibling => {
-                if (sibling !== accordionItem) {
-                    sibling.classList.remove('active');
-                }
-            });
-
-            // Toggle current item (if it was active, close it; if not, open it)
-            if (isCurrentlyActive) {
-                accordionItem.classList.remove('active');
-            } else {
-                accordionItem.classList.add('active');
-            }
-        });
-    });
-
-    // Click outside to close accordions
-    document.addEventListener('click', (e) => {
-        const activeItems = document.querySelectorAll('.accordion-item.active');
-        activeItems.forEach(item => {
-            // Check if the click is outside the active item
-            if (!item.contains(e.target)) {
-                item.classList.remove('active');
-            }
-        });
-    });
 });
+document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target)) setMenu(false);
+});
+document.addEventListener('click', event => {
+    if (!nav.contains(event.target) || event.target.closest('a')) setMenu(false);
+    for (const item of document.querySelectorAll('details[open]')) {
+        if (!item.contains(event.target)) item.open = false;
+    }
+});
+
+// Group each level separately so opening a nested role keeps its parent open.
+document.querySelectorAll('.accordion').forEach((group, index) => {
+    for (const item of group.children) item.setAttribute('name', 'group-' + index);
+});
+
+function markSection() {
+    const threshold = header.offsetHeight + Math.min(130, innerHeight / 4);
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = atEnd ? sections.at(-1) :
+        sections.findLast(section => section.getBoundingClientRect().top <= threshold);
+    for (const link of links) {
+        if (link.hash === '#' + current?.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+    }
+}
+window.addEventListener('scroll', markSection, { passive: true });
+window.addEventListener('resize', markSection);
+markSection();
+
+const photos = document.querySelector('.gallery-scroll');
+const previous = document.querySelector('.left');
+const next = document.querySelector('.right');
+
+function moveGallery(direction) {
+    const step = photos.children[1].offsetLeft - photos.children[0].offsetLeft;
+    photos.scrollBy({ left: direction * step });
+}
+
+function updateGallery() {
+    previous.setAttribute('aria-disabled', String(photos.scrollLeft <= 1));
+    next.setAttribute('aria-disabled', String(photos.scrollLeft + photos.clientWidth >= photos.scrollWidth - 1));
+}
+
+previous.addEventListener('click', () => moveGallery(-1));
+next.addEventListener('click', () => moveGallery(1));
+photos.addEventListener('scroll', updateGallery);
+window.addEventListener('resize', updateGallery);
+updateGallery();
+
+// Animate only newly encountered content. All elements start in their readable state.
+if ('IntersectionObserver' in window) {
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const reveals = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            reveals.unobserve(target);
+            if (motion.matches && !target.matches(':focus-within')) target.classList.add('scroll-reveal');
+        }
+    });
+
+    const targets = document.querySelectorAll(
+        '.section .eyebrow, .section h2, .about-text > p, blockquote, .stats, ' +
+        '.container > .accordion > details, .skill-card, .gallery-container, .contact-info'
+    );
+    for (const target of targets) {
+        if (target.getBoundingClientRect().top >= innerHeight) reveals.observe(target);
+    }
+
+    // Remove the animation after playback, including when preferences change mid-scroll.
+    function finishReveal(event) {
+        if (event.animationName === 'scroll-reveal') event.target.classList.remove('scroll-reveal');
+    }
+    document.addEventListener('animationend', finishReveal);
+    document.addEventListener('animationcancel', finishReveal);
+}

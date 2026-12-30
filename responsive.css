@@ -1,0 +1,60 @@
+@media (max-width: 62rem) {
+    :root { --header: 68px; }
+    .container { width: 90%; }
+    .menu { min-height: 44px; padding: 0 6px; }
+    .menu span {
+        display: inline-block;
+        width: 22px;
+        height: 10px;
+        margin-left: 6px;
+        border-block: 2px solid;
+    }
+    .header-container { flex-wrap: wrap; }
+    .nav-list { flex-wrap: wrap; gap: 0 20px; }
+    .menu[aria-expanded="false"]:not([hidden]) + ul { display: none; }
+    .menu[aria-expanded="true"] + ul {
+        position: absolute;
+        inset: 100% 0 auto;
+        display: block;
+        padding: 0 5% 16px;
+        background: var(--paper);
+        box-shadow: 0 18px 22px #1327441c;
+        max-height: calc(90dvh - var(--header));
+        overflow-y: auto;
+    }
+    .nav-link { border-top: 1px solid var(--line); }
+    .nav-list li:last-child a { padding: .75rem 0; border: 0; border-top: 1px solid var(--line); }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item { flex-basis: calc((100% - 18px) / 2); }
+    .about .container, .contact .container { display: block; }
+}
+@media (max-width: 48rem) {
+    .hero-container { grid-template-columns: 1fr; gap: 40px; padding: 44px 0 58px; }
+    h1 { font-size: clamp(2.15rem, 11vw, 4.7rem); margin: 18px 0; }
+    .portrait { width: min(70%, 310px); margin: auto; }
+    .portrait img { aspect-ratio: 1; object-fit: cover; object-position: 50% 44%; }
+    .portrait svg { top: -16%; }
+    .hero-buttons { margin-top: 24px; gap: 10px; }
+    .btn { padding: 12px 14px; gap: 10px; font-size: .94rem; }
+    .eyebrow { font-size: .75rem; gap: 9px; }
+    .intro, body { font-size: 1rem; }
+    h2 { margin-bottom: 26px; }
+    summary { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; }
+    summary::after { grid-area: 1 / 2 / 3; }
+    .header-content { grid-template-columns: 36px 1fr; }
+    .icon { width: 23px; }
+    .header-meta { padding-left: 36px; }
+    .nested-accordion .header-meta, .content-inner { padding-left: 0; }
+    .content-inner { padding-right: 0; }
+    .gallery-container { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .gallery-scroll { grid-area: 1 / 1 / 2 / 3; }
+    .left { justify-self: end; }
+}
+@media (max-width: 36rem) {
+    .skills-grid { grid-template-columns: 1fr; gap: 24px; }
+    .gallery-item { flex-basis: 100%; }
+    .stats { gap: 12px; }
+    .stat-label { font-size: .79rem; }
+    .stat-number { font-size: 1.42rem; }
+    .btn { flex: 1 0 auto; padding-inline: 8px; }
+}

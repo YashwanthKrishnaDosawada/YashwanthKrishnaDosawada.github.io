@@ -7,14 +7,8 @@
     <title>Yashwanth Krishna Dosawada | IC Design Engineer</title>
     <meta name="description"
         content="Portfolio of Yashwanth Krishna Dosawada, an IC Design Engineer and Field Application Engineer specializing in Analog & Mixed Signal Design.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="responsive.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
@@ -57,18 +51,13 @@
         </symbol>
     </svg>
 
-    <!-- Circuit Background -->
-    <div class="circuit-bg">
-        <div class="circuit-grid"></div>
-        <div id="currentLines"></div>
-        <div id="sparks"></div>
-    </div>
-
+    <a class="skip" href="#home">Skip to content</a>
     <header class="header">
         <div class="container header-container">
-            <a href="#" class="logo">YKD<span class="accent">.</span></a>
-            <nav class="nav">
-                <ul class="nav-list">
+            <a href="#home" aria-label="YKD home" class="logo">YKD<span class="accent">.</span></a>
+            <nav aria-label="Main">
+                <button class="menu" hidden aria-expanded="false" aria-controls="links">Menu <span></span></button>
+                <ul class="nav-list" id="links">
                     <li><a href="#home" class="nav-link">Home</a></li>
                     <li><a href="#about" class="nav-link">About</a></li>
                     <li><a href="#experience" class="nav-link">Experience</a></li>
@@ -78,52 +67,48 @@
                     <li><a href="#interests" class="nav-link">Interests</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
-                <div class="hamburger">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
             </nav>
         </div>
     </header>
 
     <main>
-        <section id="home" class="hero">
+        <section id="home" tabindex="-1" class="hero">
             <div class="container hero-container">
-                <div class="hero-content fade-in-up">
-                    <span class="greeting">Hello, I'm</span>
-                    <h1 class="hero-title">Yashwanth Krishna Dosawada</h1>
-                    <h2 class="hero-subtitle">Semiconductor Engineer by Profession, Content Creator by Passion</h2>
-                    <p class="hero-tagline">"Hope for the best. Plan for the worst. Perform beyond both"</p>
-                    <p class="hero-description">
-                        Bridging cutting-edge semiconductor technology with real-world applications.
-                        Specializing in Analog & Mixed Signal Design, PDK configuration, and Tape-out support.
+                <div class="hero-content">
+                    <p class="eyebrow">
+                        <svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">
+                            <path d="M0 12h9V3h12v18h12v-9h11" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        Semiconductor Engineer
                     </p>
+                    <h1>Yashwanth<br>Krishna Dosawada<span>.</span></h1>
+                    <p class="intro">I’m a Field Application Engineer at X-FAB, specializing in analog and mixed-signal design, PDK configuration, and tape-out support.</p>
                     <div class="hero-buttons">
-                        <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                        <a href="#projects" class="btn btn-secondary">View Projects</a>
+                        <a href="#projects" class="btn primary">View projects <span aria-hidden="true">↓</span></a>
+                        <a href="#contact" class="btn">Get in touch <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-                <div class="hero-visual fade-in-up delay-200">
-                    <div class="tech-ring-container">
-                        <div class="tech-ring ring-1"></div>
-                        <div class="tech-ring ring-2"></div>
-                        <div class="tech-ring ring-3"></div>
-                        <div class="profile-hex">
-                            <img src="profile.jpg" alt="Yashwanth Krishna Dosawada" class="profile-img">
-                        </div>
-                    </div>
+                <div class="portrait">
+                    <svg viewBox="0 0 600 500" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M14 374h36l40-40h70M43 395h19l41-41h60M67 418l44-44h60M450 132h39l54-54h38M450 111h31l54-54M450 90h22l31-31"/>
+                        <g fill="var(--paper)">
+                            <circle cx="10" cy="374" r="4"/><circle cx="39" cy="395" r="4"/><circle cx="64" cy="421" r="4"/>
+                            <circle cx="585" cy="78" r="4"/><circle cx="538" cy="54" r="4"/><circle cx="506" cy="56" r="4"/>
+                        </g>
+                    </svg>
+                    <img src="profile.jpg" alt="Yashwanth Krishna Dosawada" width="768" height="1024">
                 </div>
             </div>
         </section>
 
         <section id="about" class="section about">
             <div class="container">
-                <h2 class="section-title fade-in-up">Building Tomorrow's Silicon</h2>
+                <p class="eyebrow">01 / About</p>
+                <h2>Building Tomorrow's Silicon</h2>
                 <div class="about-content">
-                    <div class="about-text fade-in-up">
+                    <div class="about-text">
                         <p>
-                            I am a Field Application Engineer at X-FAB with deep expertise in IC design, analog and
+                            My background spans IC design, analog and
                             digital circuits, and semiconductor manufacturing processes.
                         </p>
                         <p>
@@ -134,14 +119,16 @@
                             My work spans SRAM design optimization, failure analysis, and providing critical technical
                             support that enables successful product development at advanced process nodes.
                         </p>
+                        <p>Semiconductor engineer by profession, content creator by passion.</p>
+                        <blockquote>“Hope for the best. Plan for the worst. Perform beyond both”</blockquote>
                         <div class="stats">
                             <div class="stat-item">
                                 <span class="stat-number">3.9</span>
                                 <span class="stat-label">Master's GPA</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-number">1000nm - 28nm</span>
-                                <span class="stat-label">Experience</span>
+                                <span class="stat-number">1000–28 nm</span>
+                                <span class="stat-label">Process nodes</span>
                             </div>
                             <div class="stat-item">
                                 <span class="stat-number">10+</span>
@@ -155,26 +142,26 @@
 
         <section id="experience" class="section experience">
             <div class="container">
-                <h2 class="section-title fade-in-up">Professional Experience</h2>
+                <p class="eyebrow">02 / Experience</p>
+                <h2>Professional Experience</h2>
                 <div class="accordion">
                     <!-- X-FAB -->
-                    <div class="accordion-item fade-in-up">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-ic"></use>
                                 </svg>
-                                <h3>X-FAB</h3>
+                                <strong>X-FAB</strong>
                                 <span class="role">Field Application Engineer</span>
-                            </div>
-                            <div class="header-meta">
+                            </span>
+                            <span class="header-meta">
                                 <span class="date">Jan 2025 - Present</span>
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
-                                <p class="location"><i class="fas fa-map-marker-alt"></i> San Jose, CA</p>
+                                <p class="location">San Jose, CA</p>
                                 <ul class="job-details">
                                     <li>Serve as primary point of contact to customers, offering technical support
                                         during pre- and post-sales.</li>
@@ -185,26 +172,25 @@
                                 </ul>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- Western Semiconductor -->
-                    <div class="accordion-item fade-in-up delay-100">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-transistor"></use>
                                 </svg>
-                                <h3>Western Semiconductor</h3>
+                                <strong>Western Semiconductor</strong>
                                 <span class="role">IC Design Intern</span>
-                            </div>
-                            <div class="header-meta">
+                            </span>
+                            <span class="header-meta">
                                 <span class="date">Aug 2024 - Oct 2024</span>
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
-                                <p class="location"><i class="fas fa-map-marker-alt"></i> Tempe, AZ</p>
+                                <p class="location">Tempe, AZ</p>
                                 <ul class="job-details">
                                     <li>Enhanced circuit and layout of 1 KB, 2 KB SRAM, with efficient floor plan and
                                         reduced power consumption by 10%.</li>
@@ -217,41 +203,39 @@
                                 </ul>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- SUNY Buffalo (Nested) -->
-                    <div class="accordion-item fade-in-up delay-200">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-voltage"></use>
                                 </svg>
-                                <h3>University at Buffalo</h3>
+                                <strong>University at Buffalo</strong>
                                 <span class="role">Multiple Roles</span>
-                            </div>
-                            <div class="header-meta">
+                            </span>
+                            <span class="header-meta">
                                 <span class="date">Aug 2023 - May 2024</span>
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <!-- Nested Accordion for Roles -->
                                 <div class="accordion nested-accordion">
                                     <!-- Role 1: Graduate Student Ambassador -->
-                                    <div class="accordion-item">
-                                        <div class="accordion-header">
-                                            <div class="header-content">
-                                                <h4>Graduate Student Ambassador</h4>
-                                            </div>
-                                            <div class="header-meta">
+                                    <details class="accordion-item">
+                                        <summary>
+                                            <span class="header-content">
+                                                <strong>Graduate Student Ambassador</strong>
+                                            </span>
+                                            <span class="header-meta">
                                                 <span class="date">Mar 2024 - May 2024</span>
-                                                <i class="fas fa-chevron-down chevron"></i>
-                                            </div>
-                                        </div>
+                                            </span>
+                                        </summary>
                                         <div class="accordion-content">
                                             <div class="content-inner">
-                                                <p class="location"><i class="fas fa-map-marker-alt"></i> Remote</p>
+                                                <p class="location">Remote</p>
                                                 <ul class="job-details">
                                                     <li>As a Graduate Student Ambassador, I represent State University
                                                         of New York at Buffalo among upcoming new graduate students.
@@ -259,19 +243,18 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>
+                                    </details>
 
                                     <!-- Role 2: Campus and Dining Services Member -->
-                                    <div class="accordion-item">
-                                        <div class="accordion-header">
-                                            <div class="header-content">
-                                                <h4>Campus and Dining Services Member</h4>
-                                            </div>
-                                            <div class="header-meta">
+                                    <details class="accordion-item">
+                                        <summary>
+                                            <span class="header-content">
+                                                <strong>Campus and Dining Services Member</strong>
+                                            </span>
+                                            <span class="header-meta">
                                                 <span class="date">Aug 2023 - May 2024</span>
-                                                <i class="fas fa-chevron-down chevron"></i>
-                                            </div>
-                                        </div>
+                                            </span>
+                                        </summary>
                                         <div class="accordion-content">
                                             <div class="content-inner">
                                                 <ul class="job-details">
@@ -279,22 +262,21 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>
+                                    </details>
 
                                     <!-- Role 3: Lab Member- Cleanroom -->
-                                    <div class="accordion-item">
-                                        <div class="accordion-header">
-                                            <div class="header-content">
-                                                <h4>Lab Member- Cleanroom</h4>
-                                            </div>
-                                            <div class="header-meta">
+                                    <details class="accordion-item">
+                                        <summary>
+                                            <span class="header-content">
+                                                <strong>Lab Member- Cleanroom</strong>
+                                            </span>
+                                            <span class="header-meta">
                                                 <span class="date">Aug 2023 - Dec 2023</span>
-                                                <i class="fas fa-chevron-down chevron"></i>
-                                            </div>
-                                        </div>
+                                            </span>
+                                        </summary>
                                         <div class="accordion-content">
                                             <div class="content-inner">
-                                                <p class="location"><i class="fas fa-map-marker-alt"></i> On-site</p>
+                                                <p class="location">On-site</p>
                                                 <ul class="job-details">
                                                     <li>Gained experience with Clean room equipment like Profilometer,
                                                         Ellipsometer, 4 point probe, RTA, Spin Coating.</li>
@@ -305,30 +287,29 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>
+                                    </details>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- Accenture -->
-                    <div class="accordion-item fade-in-up delay-300">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-diode"></use>
                                 </svg>
-                                <h3>Accenture</h3>
+                                <strong>Accenture</strong>
                                 <span class="role">Application Development Associate</span>
-                            </div>
-                            <div class="header-meta">
+                            </span>
+                            <span class="header-meta">
                                 <span class="date">Aug 2022 - Jan 2023</span>
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
-                                <p class="location"><i class="fas fa-map-marker-alt"></i> Hyderabad, India</p>
+                                <p class="location">Hyderabad, India</p>
                                 <ul class="job-details">
                                     <li>Engineered solutions on PEGA 8.4 and Python, analyzing case stories, debugging,
                                         developing rules.</li>
@@ -336,29 +317,27 @@
                                 </ul>
                             </div>
                         </div>
-                    </div>
+                    </details>
                 </div>
             </div>
         </section>
 
         <section id="projects" class="section projects">
             <div class="container">
-                <h2 class="section-title fade-in-up">Featured Projects</h2>
+                <p class="eyebrow">03 / Projects</p>
+                <h2>Featured Projects</h2>
                 <div class="accordion">
                     <!-- Project 1 -->
-                    <div class="accordion-item fade-in-up">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-resistor"></use>
                                 </svg>
-                                <h3>Processing-in-Memory Architecture</h3>
+                                <strong>Processing-in-Memory Architecture</strong>
                                 <span class="role">Cadence Virtuoso • 45nm</span>
-                            </div>
-                            <div class="header-meta">
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <p>Addressed Von Neumann bottleneck and non-linearity with Current mirror, PWM as two
@@ -379,22 +358,19 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- Project 2 -->
-                    <div class="accordion-item fade-in-up delay-100">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-capacitor"></use>
                                 </svg>
-                                <h3>Low Dropout Regulator (LDO)</h3>
+                                <strong>Low Dropout Regulator (LDO)</strong>
                                 <span class="role">Analog Design</span>
-                            </div>
-                            <div class="header-meta">
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <p>Designed and implemented schematic, testbench for a Low Dropout Regulator using
@@ -414,22 +390,19 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- Project 3 -->
-                    <div class="accordion-item fade-in-up delay-200">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-ic"></use>
                                 </svg>
-                                <h3>CMOS SRAM Design</h3>
+                                <strong>CMOS SRAM Design</strong>
                                 <span class="role">Memory Design</span>
-                            </div>
-                            <div class="header-meta">
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <ul class="job-details">
@@ -444,22 +417,19 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- Project 4 -->
-                    <div class="accordion-item fade-in-up delay-300">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-transistor"></use>
                                 </svg>
-                                <h3>5 Stage 32-bit Microprocessor</h3>
+                                <strong>5 Stage 32-bit Microprocessor</strong>
                                 <span class="role">Digital Design</span>
-                            </div>
-                            <div class="header-meta">
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <ul class="job-details">
@@ -480,22 +450,19 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- Project 5 -->
-                    <div class="accordion-item fade-in-up delay-400">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-inductor"></use>
                                 </svg>
-                                <h3>Current Mirrors Comparison</h3>
+                                <strong>Current Mirrors Comparison</strong>
                                 <span class="role">Analog Layout</span>
-                            </div>
-                            <div class="header-meta">
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <ul class="job-details">
@@ -514,42 +481,43 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
                 </div>
             </div>
         </section>
 
         <section id="skills" class="section skills">
             <div class="container">
-                <h2 class="section-title fade-in-up">Technical Expertise</h2>
+                <p class="eyebrow">04 / Skills</p>
+                <h2>Technical Expertise</h2>
                 <div class="skills-grid">
-                    <div class="skill-card tilt-card fade-in-up">
-                        <i class="fas fa-microchip skill-icon"></i>
+                    <div class="skill-card">
+
                         <h3>Digital Design</h3>
                         <p>Verilog, SystemVerilog, Vivado, Innovus, UVM, RTL, STA, ASIC, FPGA, DFT</p>
                     </div>
-                    <div class="skill-card tilt-card fade-in-up delay-100">
-                        <i class="fas fa-wave-square skill-icon"></i>
+                    <div class="skill-card">
+
                         <h3>Analog & Mixed Signal</h3>
                         <p>Cadence Virtuoso, Custom Compiler, Calibre, Pegasus, PVS, Assura, Quantus</p>
                     </div>
-                    <div class="skill-card tilt-card fade-in-up delay-200">
-                        <i class="fas fa-network-wired skill-icon"></i>
+                    <div class="skill-card">
+
                         <h3>Protocols</h3>
                         <p>SPI, I2C, UART, AXI, JTAG, Boundary Scan, IJTAG</p>
                     </div>
-                    <div class="skill-card tilt-card fade-in-up delay-300">
-                        <i class="fas fa-code skill-icon"></i>
+                    <div class="skill-card">
+
                         <h3>Programming</h3>
                         <p>C, C++, Python, LabVIEW, MATLAB, TASM</p>
                     </div>
-                    <div class="skill-card tilt-card fade-in-up delay-400">
-                        <i class="fas fa-tools skill-icon"></i>
+                    <div class="skill-card">
+
                         <h3>PDK & EDA Tools</h3>
                         <p>PDK Setup, DRM Configuration, PCells, Primitives, Model Files</p>
                     </div>
-                    <div class="skill-card tilt-card fade-in-up delay-500">
-                        <i class="fas fa-laptop-code skill-icon"></i>
+                    <div class="skill-card">
+
                         <h3>Development</h3>
                         <p>Linux, Windows, AutoCAD, Qiskit, PEGA, JIRA, NI Multisim</p>
                     </div>
@@ -559,23 +527,23 @@
 
         <section id="education" class="section education">
             <div class="container">
-                <h2 class="section-title fade-in-up">Education</h2>
+                <p class="eyebrow">05 / Academic background</p>
+                <h2>Education</h2>
                 <div class="accordion">
                     <!-- UB -->
-                    <div class="accordion-item fade-in-up">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-ic"></use>
                                 </svg>
-                                <h3>University at Buffalo</h3>
+                                <strong>University at Buffalo</strong>
                                 <span class="role">Master’s Degree, Electrical and Electronics Engineering</span>
-                            </div>
-                            <div class="header-meta">
+                            </span>
+                            <span class="header-meta">
                                 <span class="date">Jan 2023 – May 2024</span>
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <p class="grade"><strong>Grade:</strong> 3.9</p>
@@ -588,23 +556,22 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- BVRIT -->
-                    <div class="accordion-item fade-in-up delay-100">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-transistor"></use>
                                 </svg>
-                                <h3>BV Raju Institute of Technology (BVRIT)</h3>
+                                <strong>BV Raju Institute of Technology (BVRIT)</strong>
                                 <span class="role">Bachelor’s Degree, ECE</span>
-                            </div>
-                            <div class="header-meta">
+                            </span>
+                            <span class="header-meta">
                                 <span class="date">2018 – 2022</span>
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <p class="grade"><strong>Grade:</strong> 8.48</p>
@@ -613,110 +580,103 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- Srigayatri -->
-                    <div class="accordion-item fade-in-up delay-200">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-resistor"></use>
                                 </svg>
-                                <h3>Srigayatri Junior College</h3>
+                                <strong>Srigayatri Junior College</strong>
                                 <span class="role">Intermediate, MPC</span>
-                            </div>
-                            <div class="header-meta">
+                            </span>
+                            <span class="header-meta">
                                 <span class="date">May 2016 – Apr 2018</span>
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <p class="grade"><strong>Grade:</strong> 980/1000</p>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- City Central School -->
-                    <div class="accordion-item fade-in-up delay-300">
-                        <div class="accordion-header">
-                            <div class="header-content">
-                                <svg class="icon">
+                    <details class="accordion-item">
+                        <summary>
+                            <span class="header-content">
+                                <svg class="icon" aria-hidden="true">
                                     <use href="#icon-ground"></use>
                                 </svg>
-                                <h3>City Central School</h3>
+                                <strong>City Central School</strong>
                                 <span class="role">SSC</span>
-                            </div>
-                            <div class="header-meta">
+                            </span>
+                            <span class="header-meta">
                                 <span class="date">2014 – 2016</span>
-                                <i class="fas fa-chevron-down chevron"></i>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="accordion-content">
                             <div class="content-inner">
                                 <p class="grade"><strong>Grade:</strong> 9.3/10</p>
                             </div>
                         </div>
-                    </div>
+                    </details>
                 </div>
             </div>
         </section>
 
         <section id="interests" class="section gallery">
             <div class="container">
-                <h2 class="section-title fade-in-up">Interests</h2>
-                <div class="gallery-container fade-in-up delay-100">
-                    <button class="gallery-arrow left" aria-label="Previous photo"><i
-                            class="fas fa-chevron-left"></i></button>
-                    <div class="gallery-scroll">
+                <p class="eyebrow">06 / Beyond work</p>
+                <h2>Interests</h2>
+                <div class="gallery-container">
+                    <button class="gallery-arrow left" aria-label="Previous photo">←</button>
+                    <div class="gallery-scroll" tabindex="0" role="region" aria-label="Interest photos">
                         <div class="gallery-item">
-                            <img src="interest_01.jpg" alt="Interest 1" class="gallery-img"
-                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="interest_01.jpg" loading="lazy" alt="Wearing cleanroom gear in the lab" class="gallery-img">
                         </div>
                         <div class="gallery-item">
-                            <img src="interest_02.jpg" alt="Interest 2" class="gallery-img"
-                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="interest_02.jpg" loading="lazy" alt="Whitewater rafting with a group" class="gallery-img">
                         </div>
                         <div class="gallery-item">
-                            <img src="interest_03.jpg" alt="Interest 3" class="gallery-img"
-                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="interest_03.jpg" loading="lazy" alt="Graduation portrait in cap and gown" class="gallery-img">
                         </div>
                         <div class="gallery-item">
-                            <img src="interest_04.jpg" alt="Interest 4" class="gallery-img"
-                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="interest_04.jpg" loading="lazy" alt="Wearing ear and eye protection at an indoor shooting range" class="gallery-img">
                         </div>
                         <div class="gallery-item">
-                            <img src="interest_05.jpg" alt="Interest 5" class="gallery-img"
-                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="interest_05.jpg" loading="lazy" alt="Hiking among pine trees and granite cliffs" class="gallery-img">
                         </div>
                     </div>
-                    <button class="gallery-arrow right" aria-label="Next photo"><i
-                            class="fas fa-chevron-right"></i></button>
+                    <button class="gallery-arrow right" aria-label="Next photo">→</button>
                 </div>
             </div>
         </section>
 
         <section id="contact" class="section contact">
             <div class="container">
-                <h2 class="section-title fade-in-up">Let's Connect</h2>
-                <div class="contact-container fade-in-up">
+                <p class="eyebrow">07 / Contact</p>
+                <h2>Let's Connect</h2>
+                <div class="contact-container">
                     <div class="contact-info">
                         <h3>Open to Opportunities</h3>
                         <p>Interested in IC design, semiconductor applications, and technical consulting.<br>Also
                             interested in Indian culture and ethics in education.</p>
                         <div class="contact-links-large">
                             <a href="mailto:ydosawada@gmail.com" class="contact-btn">
-                                <i class="fas fa-envelope"></i> Email Me
+                                ydosawada@gmail.com
                             </a>
-                            <a href="https://www.linkedin.com/in/yashwanth-krishna-dosawada" target="_blank"
+                            <a href="https://www.linkedin.com/in/yashwanth-krishna-dosawada" target="_blank" rel="noopener noreferrer"
                                 class="contact-btn">
-                                <i class="fab fa-linkedin"></i> LinkedIn
+                                LinkedIn
                             </a>
                             <a href="tel:+17166120511" class="contact-btn">
-                                <i class="fas fa-phone"></i> Call Me
+                                +1 (716) 612-0511
                             </a>
-                            <a href="https://www.youtube.com/@DYKwithDYK" target="_blank" class="contact-btn">
-                                <i class="fab fa-youtube"></i> YouTube
+                            <a href="https://www.youtube.com/@DYKwithDYK" target="_blank" rel="noopener noreferrer" class="contact-btn">
+                                YouTube
                             </a>
                         </div>
                     </div>
