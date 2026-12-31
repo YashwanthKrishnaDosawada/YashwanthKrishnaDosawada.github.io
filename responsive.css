@@ -29,15 +29,9 @@
     .about .container, .contact .container { display: block; }
 }
 @media (max-width: 48rem) {
-    .hero-container { grid-template-columns: 1fr; gap: 40px; padding: 44px 0 58px; }
-    h1 { font-size: clamp(2.15rem, 11vw, 4.7rem); margin: 18px 0; }
-    .portrait { width: min(70%, 310px); margin: auto; }
-    .portrait img { aspect-ratio: 1; object-fit: cover; object-position: 50% 44%; }
-    .portrait svg { top: -16%; }
-    .hero-buttons { margin-top: 24px; gap: 10px; }
     .btn { padding: 12px 14px; gap: 10px; font-size: .94rem; }
     .eyebrow { font-size: .75rem; gap: 9px; }
-    .intro, body { font-size: 1rem; }
+    body { font-size: 1rem; }
     h2 { margin-bottom: 26px; }
     summary { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; }
     summary::after { grid-area: 1 / 2 / 3; }
@@ -57,4 +51,78 @@
     .stat-label { font-size: .79rem; }
     .stat-number { font-size: 1.42rem; }
     .btn { flex: 1 0 auto; padding-inline: 8px; }
+}
+
+@media (max-width:62rem) {
+    .work { grid-template-columns: 34% minmax(0,1fr); gap: 4%; }
+    .word { top: 17%; }
+    .machine { width:min(44vw,38svh); font-size:min(4.4vw,3.8svh); }
+    .signature { bottom: 11%; }
+    .labels span::after { width: 6vw; }
+    .labels span { font-size:.7rem; }
+}
+@media (max-width:48rem) {
+    .hero { --height:max(620px,100svh - var(--header)); }
+    .hero .eyebrow { top:7%; }
+    .word { top:14%; font-size:15.1vw; }
+    .machine { width:min(56vw,32svh); font-size:min(5.6vw,3.2svh); top:42%; }
+    .signature { flex-direction:column; text-align:center; gap:16px; }
+    .signature p { font-size:.94rem; }
+    .hero-buttons { justify-content:center; gap:10px; }
+    .btn { white-space:nowrap; }
+    .labels span:first-child { top:12%; }
+    .labels span:nth-child(2) { top:35%; right:0; }
+    .labels span:nth-child(3) { top:63%; left:0; }
+    .labels span::after { display:none; }
+    .labels span { font-size:.6rem; padding:3px 6px; background:#111e; }
+    .work { display:block; }
+    .display { position:relative; top:0; aspect-ratio:1.65; margin-bottom:24px; }
+    .matrix { width:38%; }
+    .art svg { width:62%; }
+}
+@media (max-height:579px) and (min-width:48.01rem) {
+    .machine { width:260px; font-size:26px; }
+    .word { font-size:14.7vw; }
+}
+@media (max-width:62rem) {
+    .fabrication { display:block; }
+    .wafer { position:relative; top:0; margin:0 auto 40px; width:min(75%,340px); }
+}
+@media (max-width:48rem) and (min-height:650px) and (scripting:enabled) {
+    .display { position:sticky; top:var(--header); z-index:1; height:min(27svh,58vw); width:100%; }
+    .art svg { max-height:100%; }
+    .matrix { max-width:23svh; }
+    .work summary { scroll-margin-top: min(28svh,60vw); }
+}
+@media (max-width:48rem) and (max-height:740px) {
+    .signature { bottom:9%; gap:10px; }
+    .machine { width:min(53vw,29svh); font-size:min(5.3vw,2.9svh); }
+    .labels span:nth-child(3) { top:59%; }
+    h1 { font-size:clamp(1.17rem,5.8vw,1.45rem); }
+}
+@media (max-width:62rem) {
+    .signal { max-width:240px; margin-bottom:30px; }
+    .machine { opacity:0; transform:translateY(24%) scale(.48); }
+    .avatar { height:min(66%,60vw); bottom:16%; }
+    .cinema .contact h2 { margin-bottom:26px; }
+}
+@media (max-width:48rem) {
+    .avatar { height:min(52%,85vw); bottom:29%; }
+    .word { top:15%; }
+    .aura { top:18%; width:155%; left:-27.5%; }
+    .machine { top:45%; }
+}
+@media (max-width:62rem) {
+    .cinema .machine {animation-name:approach-small;}
+}
+@keyframes approach-small {
+    from {opacity:0;transform:translateY(24%) scale(.48)}
+    55% {opacity:.95}
+    to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media (max-width:20rem) {
+    .hero-buttons { width:100%; gap:6px; }
+    .hero-buttons .btn { padding-inline:4px; gap:4px; font-size:.85rem; }
+    .hero-buttons .btn span { font-size:1em; }
 }

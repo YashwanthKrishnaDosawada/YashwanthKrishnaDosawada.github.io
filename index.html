@@ -53,6 +53,7 @@
 
     <a class="skip" href="#home">Skip to content</a>
     <header class="header">
+        <div class="progress" aria-hidden="true"></div>
         <div class="container header-container">
             <a href="#home" aria-label="YKD home" class="logo">YKD<span class="accent">.</span></a>
             <nav aria-label="Main">
@@ -73,30 +74,48 @@
 
     <main>
         <section id="home" tabindex="-1" class="hero">
-            <div class="container hero-container">
-                <div class="hero-content">
-                    <p class="eyebrow">
-                        <svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">
-                            <path d="M0 12h9V3h12v18h12v-9h11" fill="none" stroke="currentColor" stroke-width="2"/>
+            <div class="stage">
+                <div class="hero-content container">
+                    <p class="eyebrow"><span class="pulse"></span> Semiconductor Engineer</p>
+                    <div class="word" aria-hidden="true">Yashwanth</div>
+                    <div class="aura" aria-hidden="true">
+                        <svg viewBox="0 0 1200 380" fill="none" stroke="currentColor" stroke-width="1">
+                            <defs>
+                                <g id="wires">
+                                    <path d="M0 158H133L220 245H324L402 167H580M20 217H128L182 271H338L420 189H580M86 286H166L193 313H350L438 225H580M153 120H228L288 180H410L475 115H580"/>
+                                    <g fill="#ffb170"><circle cx="133" cy="158" r="3"/><circle cx="182" cy="271" r="3"/><circle cx="350" cy="313" r="3"/><circle cx="153" cy="120" r="3"/></g>
+                                </g>
+                            </defs>
+                            <use href="#wires"/><use href="#wires" transform="translate(1200 0) scale(-1 1)"/>
                         </svg>
-                        Semiconductor Engineer
-                    </p>
-                    <h1>Yashwanth<br>Krishna Dosawada<span>.</span></h1>
-                    <p class="intro">I’m a Field Application Engineer at X-FAB, specializing in analog and mixed-signal design, PDK configuration, and tape-out support.</p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn primary">View projects <span aria-hidden="true">↓</span></a>
-                        <a href="#contact" class="btn">Get in touch <span aria-hidden="true">↗</span></a>
                     </div>
-                </div>
-                <div class="portrait">
-                    <svg viewBox="0 0 600 500" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                        <path d="M14 374h36l40-40h70M43 395h19l41-41h60M67 418l44-44h60M450 132h39l54-54h38M450 111h31l54-54M450 90h22l31-31"/>
-                        <g fill="var(--paper)">
-                            <circle cx="10" cy="374" r="4"/><circle cx="39" cy="395" r="4"/><circle cx="64" cy="421" r="4"/>
-                            <circle cx="585" cy="78" r="4"/><circle cx="538" cy="54" r="4"/><circle cx="506" cy="56" r="4"/>
-                        </g>
-                    </svg>
-                    <img src="profile.jpg" alt="Yashwanth Krishna Dosawada" width="768" height="1024">
+                    <img class="avatar" src="portrait.png" alt="Yashwanth Krishna Dosawada" width="1106" height="1422" fetchpriority="high">
+                    <div class="machine" aria-hidden="true">
+                        <div class="chip">
+                            <div class="plane board">
+                                <i></i><i></i><i></i><i></i>
+                                <div class="routes"></div>
+                            </div>
+                            <div class="plane die"><b></b><b></b><b></b><b></b></div>
+                            <div class="plane lid">
+                                <div class="face"><span>YKD</span><small>IC DESIGN</small></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="labels" aria-hidden="true">
+                        <span>Heat spreader</span><span>Silicon die</span><span>Substrate</span>
+                    </div>
+                    <div class="signature">
+                        <div>
+                            <h1>Yashwanth Krishna Dosawada</h1>
+                            <p>Field Application Engineer <span>at X-FAB</span></p>
+                        </div>
+                        <div class="hero-buttons">
+                            <a href="#projects" class="btn primary">View projects <span aria-hidden="true">↘</span></a>
+                            <a href="#contact" class="btn">Get in touch <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                    <a class="explore" href="#about"><span aria-hidden="true">↓</span> Scroll to explore</a>
                 </div>
             </div>
         </section>
@@ -104,21 +123,16 @@
         <section id="about" class="section about">
             <div class="container">
                 <p class="eyebrow">01 / About</p>
-                <h2>Building Tomorrow's Silicon</h2>
+                <h2>From design<br>to tapeout<span>.</span></h2>
+                <svg class="signal" viewBox="0 0 360 122" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M0 61H40V17H88V105H136V17H184V105H232V17H280V61H360"/>
+                    <path opacity=".5" d="M0 61H16C55 -25 71 -25 111 61S167 147 207 61 263 -25 303 61H360"/>
+                </svg>
                 <div class="about-content">
                     <div class="about-text">
-                        <p>
-                            My background spans IC design, analog and
-                            digital circuits, and semiconductor manufacturing processes.
-                        </p>
-                        <p>
-                            From PDK configuration to tape-out support, I specialize in translating complex technical
-                            requirements into actionable solutions for customers across the semiconductor industry.
-                        </p>
-                        <p>
-                            My work spans SRAM design optimization, failure analysis, and providing critical technical
-                            support that enables successful product development at advanced process nodes.
-                        </p>
+                        <p>I help chip designers turn a circuit into a design the foundry can manufacture.</p>
+                        <p>At X-FAB, I work with customers from process selection through tapeout. I help configure process design kits, troubleshoot EDA tools, and resolve design rule and layout verification issues.</p>
+                        <p>My background spans analog, mixed-signal and digital IC design, SRAM optimization, semiconductor manufacturing and failure analysis.</p>
                         <p>Semiconductor engineer by profession, content creator by passion.</p>
                         <blockquote>“Hope for the best. Plan for the worst. Perform beyond both”</blockquote>
                         <div class="stats">
@@ -142,8 +156,8 @@
 
         <section id="experience" class="section experience">
             <div class="container">
-                <p class="eyebrow">02 / Experience</p>
-                <h2>Professional Experience</h2>
+                <p class="eyebrow">02 / Career</p>
+                <h2>Experience</h2>
                 <div class="accordion">
                     <!-- X-FAB -->
                     <details class="accordion-item">
@@ -325,163 +339,181 @@
         <section id="projects" class="section projects">
             <div class="container">
                 <p class="eyebrow">03 / Projects</p>
-                <h2>Featured Projects</h2>
-                <div class="accordion">
-                    <!-- Project 1 -->
-                    <details class="accordion-item">
-                        <summary>
-                            <span class="header-content">
-                                <svg class="icon" aria-hidden="true">
-                                    <use href="#icon-resistor"></use>
-                                </svg>
-                                <strong>Processing-in-Memory Architecture</strong>
-                                <span class="role">Cadence Virtuoso • 45nm</span>
-                            </span>
-                        </summary>
-                        <div class="accordion-content">
-                            <div class="content-inner">
-                                <p>Addressed Von Neumann bottleneck and non-linearity with Current mirror, PWM as two
-                                    physical factors for multiplication leveraging SRAM design-based PIM architecture.
-                                </p>
-                                <ul class="job-details">
-                                    <li>Achieved accuracy of 98.02% and 1.5 times less time delay compared to
-                                        conventional SRAM PIM architecture.</li>
-                                    <li>Implemented Schematics, Layout, test bench, cleared LVS, DRC, XRC, ERC checks on
-                                        45nm technology node.</li>
-                                </ul>
-                                <div class="project-tags">
-                                    <span>Cadence Virtuoso</span>
-                                    <span>Analog Circuit Design</span>
-                                    <span>ADC</span>
-                                    <span>ADE XL</span>
-                                    <span>DAC</span>
+                <h2>Selected work</h2>
+                <div class="work">
+                <div class="display" aria-hidden="true">
+                        <div class="art"><div class="matrix"></div></div>
+                        <div class="art"><svg viewBox="0 0 400 300">
+                            <path d="M0 80H60V40H120V95H180V36H240V95H300V54H360V92H400"/>
+                            <path d="M0 245H50C95 245 92 120 140 157S205 177 230 175H400"/>
+                        </svg></div>
+                        <div class="art"><svg viewBox="0 0 400 300">
+                            <path d="M40 30V270M360 30V270M40 150H125L240 75H275V225H240L125 150V75H160L275 150H360M275 150L160 225H125V150"/>
+                            <path d="M90 40H310M85 120V40M315 120V40M65 120H105M295 120H335"/>
+                        </svg></div>
+                        <div class="art stages"><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="art"><svg viewBox="0 0 400 300">
+                            <path d="M15 255H390M42 280V25M42 255Q60 170 105 165L380 133M42 255Q70 120 150 117L380 108M42 255Q100 65 200 65H380"/>
+                        </svg></div>
+                        <span>01 / 05</span>
+                    </div>
+                    <div class="accordion">
+                        <!-- Project 1 -->
+                        <details class="accordion-item">
+                            <summary>
+                                <span class="header-content">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-resistor"></use>
+                                    </svg>
+                                    <strong>Processing-in-Memory Architecture</strong>
+                                    <span class="role">Cadence Virtuoso • 45nm · 98.02% accuracy</span>
+                                </span>
+                            </summary>
+                            <div class="accordion-content">
+                                <div class="content-inner">
+                                    <p>Addressed Von Neumann bottleneck and non-linearity with Current mirror, PWM as two
+                                        physical factors for multiplication leveraging SRAM design-based PIM architecture.
+                                    </p>
+                                    <ul class="job-details">
+                                        <li>Achieved accuracy of 98.02% and 1.5 times less time delay compared to
+                                            conventional SRAM PIM architecture.</li>
+                                        <li>Implemented Schematics, Layout, test bench, cleared LVS, DRC, XRC, ERC checks on
+                                            45nm technology node.</li>
+                                    </ul>
+                                    <div class="project-tags">
+                                        <span>Cadence Virtuoso</span>
+                                        <span>Analog Circuit Design</span>
+                                        <span>ADC</span>
+                                        <span>ADE XL</span>
+                                        <span>DAC</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </details>
+                        </details>
 
-                    <!-- Project 2 -->
-                    <details class="accordion-item">
-                        <summary>
-                            <span class="header-content">
-                                <svg class="icon" aria-hidden="true">
-                                    <use href="#icon-capacitor"></use>
-                                </svg>
-                                <strong>Low Dropout Regulator (LDO)</strong>
-                                <span class="role">Analog Design</span>
-                            </span>
-                        </summary>
-                        <div class="accordion-content">
-                            <div class="content-inner">
-                                <p>Designed and implemented schematic, testbench for a Low Dropout Regulator using
-                                    Op-amp and achieved a stable output voltage with dropout voltage of 1.2V.</p>
-                                <ul class="job-details">
-                                    <li>Built an Op-amp sourced with a 100μA stable current from Cascode current mirror
-                                        and achieved gain more than 40dB including compliance voltage below 200mV.</li>
-                                    <li>Developed layout design for LDO and Op-amp sourced with different current mirror
-                                        topologies, focusing on minimizing layout area and power consumption while
-                                        ensuring optimal performance.</li>
-                                </ul>
-                                <div class="project-tags">
-                                    <span>Cadence Virtuoso Layout Editor</span>
-                                    <span>ADE XL</span>
-                                    <span>Analog Circuit Design</span>
-                                    <span>ADC</span>
+                        <!-- Project 2 -->
+                        <details class="accordion-item">
+                            <summary>
+                                <span class="header-content">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-capacitor"></use>
+                                    </svg>
+                                    <strong>Low Dropout Regulator (LDO)</strong>
+                                    <span class="role">Analog Design · 1.2 V dropout</span>
+                                </span>
+                            </summary>
+                            <div class="accordion-content">
+                                <div class="content-inner">
+                                    <p>Designed and implemented schematic, testbench for a Low Dropout Regulator using
+                                        Op-amp and achieved a stable output voltage with dropout voltage of 1.2V.</p>
+                                    <ul class="job-details">
+                                        <li>Built an Op-amp sourced with a 100μA stable current from Cascode current mirror
+                                            and achieved gain more than 40dB including compliance voltage below 200mV.</li>
+                                        <li>Developed layout design for LDO and Op-amp sourced with different current mirror
+                                            topologies, focusing on minimizing layout area and power consumption while
+                                            ensuring optimal performance.</li>
+                                    </ul>
+                                    <div class="project-tags">
+                                        <span>Cadence Virtuoso Layout Editor</span>
+                                        <span>ADE XL</span>
+                                        <span>Analog Circuit Design</span>
+                                        <span>ADC</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </details>
+                        </details>
 
-                    <!-- Project 3 -->
-                    <details class="accordion-item">
-                        <summary>
-                            <span class="header-content">
-                                <svg class="icon" aria-hidden="true">
-                                    <use href="#icon-ic"></use>
-                                </svg>
-                                <strong>CMOS SRAM Design</strong>
-                                <span class="role">Memory Design</span>
-                            </span>
-                        </summary>
-                        <div class="accordion-content">
-                            <div class="content-inner">
-                                <ul class="job-details">
-                                    <li>Designed schematic and custom layout of a 512-bit SRAM with 6T CMOS SRAM cell,
-                                        cleared LVS and DRC checks.</li>
-                                    <li>Designed and Optimized row, column decoders, sense amplifier, SRAM cells to
-                                        achieve minimum access delay, area.</li>
-                                </ul>
-                                <div class="project-tags">
-                                    <span>Cadence Virtuoso</span>
-                                    <span>ADE L</span>
+                        <!-- Project 3 -->
+                        <details class="accordion-item">
+                            <summary>
+                                <span class="header-content">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-ic"></use>
+                                    </svg>
+                                    <strong>CMOS SRAM Design</strong>
+                                    <span class="role">Memory Design · 512-bit SRAM</span>
+                                </span>
+                            </summary>
+                            <div class="accordion-content">
+                                <div class="content-inner">
+                                    <ul class="job-details">
+                                        <li>Designed schematic and custom layout of a 512-bit SRAM with 6T CMOS SRAM cell,
+                                            cleared LVS and DRC checks.</li>
+                                        <li>Designed and Optimized row, column decoders, sense amplifier, SRAM cells to
+                                            achieve minimum access delay, area.</li>
+                                    </ul>
+                                    <div class="project-tags">
+                                        <span>Cadence Virtuoso</span>
+                                        <span>ADE L</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </details>
+                        </details>
 
-                    <!-- Project 4 -->
-                    <details class="accordion-item">
-                        <summary>
-                            <span class="header-content">
-                                <svg class="icon" aria-hidden="true">
-                                    <use href="#icon-transistor"></use>
-                                </svg>
-                                <strong>5 Stage 32-bit Microprocessor</strong>
-                                <span class="role">Digital Design</span>
-                            </span>
-                        </summary>
-                        <div class="accordion-content">
-                            <div class="content-inner">
-                                <ul class="job-details">
-                                    <li>Led a team in designing and simulating a microprocessor including ALU, 32-bit
-                                        Carry-Lookahead Adder, Control Unit, Comparator and verified functionality
-                                        through RTL and gate-level simulations.</li>
-                                    <li>Executed synthesis, integration, and implementation on Artix-7 FPGA board, and
-                                        performed static timing analysis.</li>
-                                    <li>Developed the verification plan and analyzed the I2C timing report, contributing
-                                        to verification of microprocessor.</li>
-                                </ul>
-                                <div class="project-tags">
-                                    <span>SystemVerilog</span>
-                                    <span>Verilog</span>
-                                    <span>RTL Verification</span>
-                                    <span>Vivado</span>
-                                    <span>UVM</span>
+                        <!-- Project 4 -->
+                        <details class="accordion-item">
+                            <summary>
+                                <span class="header-content">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-transistor"></use>
+                                    </svg>
+                                    <strong>5 Stage 32-bit Microprocessor</strong>
+                                    <span class="role">Digital Design · 5-stage pipeline</span>
+                                </span>
+                            </summary>
+                            <div class="accordion-content">
+                                <div class="content-inner">
+                                    <ul class="job-details">
+                                        <li>Led a team in designing and simulating a microprocessor including ALU, 32-bit
+                                            Carry-Lookahead Adder, Control Unit, Comparator and verified functionality
+                                            through RTL and gate-level simulations.</li>
+                                        <li>Executed synthesis, integration, and implementation on Artix-7 FPGA board, and
+                                            performed static timing analysis.</li>
+                                        <li>Developed the verification plan and analyzed the I2C timing report, contributing
+                                            to verification of microprocessor.</li>
+                                    </ul>
+                                    <div class="project-tags">
+                                        <span>SystemVerilog</span>
+                                        <span>Verilog</span>
+                                        <span>RTL Verification</span>
+                                        <span>Vivado</span>
+                                        <span>UVM</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </details>
+                        </details>
 
-                    <!-- Project 5 -->
-                    <details class="accordion-item">
-                        <summary>
-                            <span class="header-content">
-                                <svg class="icon" aria-hidden="true">
-                                    <use href="#icon-inductor"></use>
-                                </svg>
-                                <strong>Current Mirrors Comparison</strong>
-                                <span class="role">Analog Layout</span>
-                            </span>
-                        </summary>
-                        <div class="accordion-content">
-                            <div class="content-inner">
-                                <ul class="job-details">
-                                    <li>Verified figure of merit characteristics of different Current mirrors including
-                                        simple, cascode and high swing cascode.</li>
-                                    <li>Compared compliance voltage, output resistance, mirroring accuracy, stability
-                                        and swing of all current mirrors.</li>
-                                    <li>Built schematics and test benches with maestro, cleared LVS, DRC errors of
-                                        layouts with interdigitization matching.</li>
-                                </ul>
-                                <div class="project-tags">
-                                    <span>Analog Layout</span>
-                                    <span>Cadence Virtuoso</span>
-                                    <span>Python</span>
-                                    <span>C</span>
+                        <!-- Project 5 -->
+                        <details class="accordion-item">
+                            <summary>
+                                <span class="header-content">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-inductor"></use>
+                                    </svg>
+                                    <strong>Current Mirrors Comparison</strong>
+                                    <span class="role">Analog Layout · 3 mirror topologies</span>
+                                </span>
+                            </summary>
+                            <div class="accordion-content">
+                                <div class="content-inner">
+                                    <ul class="job-details">
+                                        <li>Verified figure of merit characteristics of different Current mirrors including
+                                            simple, cascode and high swing cascode.</li>
+                                        <li>Compared compliance voltage, output resistance, mirroring accuracy, stability
+                                            and swing of all current mirrors.</li>
+                                        <li>Built schematics and test benches with maestro, cleared LVS, DRC errors of
+                                            layouts with interdigitization matching.</li>
+                                    </ul>
+                                    <div class="project-tags">
+                                        <span>Analog Layout</span>
+                                        <span>Cadence Virtuoso</span>
+                                        <span>Python</span>
+                                        <span>C</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </details>
+                        </details>
+                    </div>
                 </div>
             </div>
         </section>
@@ -489,37 +521,34 @@
         <section id="skills" class="section skills">
             <div class="container">
                 <p class="eyebrow">04 / Skills</p>
-                <h2>Technical Expertise</h2>
-                <div class="skills-grid">
-                    <div class="skill-card">
-
-                        <h3>Digital Design</h3>
-                        <p>Verilog, SystemVerilog, Vivado, Innovus, UVM, RTL, STA, ASIC, FPGA, DFT</p>
-                    </div>
-                    <div class="skill-card">
-
-                        <h3>Analog & Mixed Signal</h3>
-                        <p>Cadence Virtuoso, Custom Compiler, Calibre, Pegasus, PVS, Assura, Quantus</p>
-                    </div>
-                    <div class="skill-card">
-
-                        <h3>Protocols</h3>
-                        <p>SPI, I2C, UART, AXI, JTAG, Boundary Scan, IJTAG</p>
-                    </div>
-                    <div class="skill-card">
-
-                        <h3>Programming</h3>
-                        <p>C, C++, Python, LabVIEW, MATLAB, TASM</p>
-                    </div>
-                    <div class="skill-card">
-
-                        <h3>PDK & EDA Tools</h3>
-                        <p>PDK Setup, DRM Configuration, PCells, Primitives, Model Files</p>
-                    </div>
-                    <div class="skill-card">
-
-                        <h3>Development</h3>
-                        <p>Linux, Windows, AutoCAD, Qiskit, PEGA, JIRA, NI Multisim</p>
+                <h2>Technical expertise</h2>
+                <div class="fabrication">
+                    <div class="wafer" aria-hidden="true"></div>
+                    <div class="skills-grid">
+                        <div class="skill-card">
+                            <h3>Digital Design</h3>
+                            <p>Verilog, SystemVerilog, Vivado, Innovus, UVM, RTL, STA, ASIC, FPGA, DFT</p>
+                        </div>
+                        <div class="skill-card">
+                            <h3>Analog & Mixed Signal</h3>
+                            <p>Cadence Virtuoso, Custom Compiler, Calibre, Pegasus, PVS, Assura, Quantus</p>
+                        </div>
+                        <div class="skill-card">
+                            <h3>Protocols</h3>
+                            <p>SPI, I2C, UART, AXI, JTAG, Boundary Scan, IJTAG</p>
+                        </div>
+                        <div class="skill-card">
+                            <h3>Programming</h3>
+                            <p>C, C++, Python, LabVIEW, MATLAB, TASM</p>
+                        </div>
+                        <div class="skill-card">
+                            <h3>PDK & EDA Tools</h3>
+                            <p>PDK Setup, DRM Configuration, PCells, Primitives, Model Files</p>
+                        </div>
+                        <div class="skill-card">
+                            <h3>Development</h3>
+                            <p>Linux, Windows, AutoCAD, Qiskit, PEGA, JIRA, NI Multisim</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -658,7 +687,7 @@
         <section id="contact" class="section contact">
             <div class="container">
                 <p class="eyebrow">07 / Contact</p>
-                <h2>Let's Connect</h2>
+                <h2>Let’s talk</h2>
                 <div class="contact-container">
                     <div class="contact-info">
                         <h3>Open to Opportunities</h3>
@@ -668,14 +697,14 @@
                             <a href="mailto:ydosawada@gmail.com" class="contact-btn">
                                 ydosawada@gmail.com
                             </a>
-                            <a href="https://www.linkedin.com/in/yashwanth-krishna-dosawada" target="_blank" rel="noopener noreferrer"
+                            <a href="https://www.linkedin.com/in/yashwanthkrishnad/" target="_blank" rel="noopener noreferrer"
                                 class="contact-btn">
                                 LinkedIn
                             </a>
                             <a href="tel:+17166120511" class="contact-btn">
                                 +1 (716) 612-0511
                             </a>
-                            <a href="https://www.youtube.com/@DYKwithDYK" target="_blank" rel="noopener noreferrer" class="contact-btn">
+                            <a href="https://www.youtube.com/@dosawadayashwanth" target="_blank" rel="noopener noreferrer" class="contact-btn">
                                 YouTube
                             </a>
                         </div>
